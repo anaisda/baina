@@ -28,12 +28,12 @@ export default function CookieBanner() {
       <div className="glass rounded-2xl p-5 shadow-2xl">
         <button
           onClick={decline}
-          className="absolute top-3 end-3 p-1 text-white/40 hover:text-white transition-colors"
+          className="absolute top-3 end-3 p-1 text-[#94a3b8] hover:text-[#0f172a] transition-colors"
           aria-label="Close"
         >
           <X size={16} />
         </button>
-        <p className="text-sm text-white/70 mb-4 pe-4">{t('message')}</p>
+        <p className="text-sm text-[#334155] mb-4 pe-4">{t('message')}</p>
         <div className="flex gap-2">
           <button onClick={accept} className="btn-primary text-sm py-2 px-4 flex-1">
             {t('accept')}
