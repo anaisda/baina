@@ -10,9 +10,9 @@ export async function GET(req: NextRequest) {
   const messages = await db.message.findMany({
     where: q ? {
       OR: [
-        { name: { contains: q } },
-        { email: { contains: q } },
-        { subject: { contains: q } },
+        { name: { contains: q, mode: 'insensitive' } },
+        { email: { contains: q, mode: 'insensitive' } },
+        { subject: { contains: q, mode: 'insensitive' } },
       ],
     } : undefined,
     orderBy: { createdAt: 'desc' },
