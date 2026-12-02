@@ -82,6 +82,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={isAr ? 'rtl' : 'ltr'}
       className={`${jakarta.variable} ${cairo.variable}`}
+      suppressHydrationWarning
     >
       <body>
         {/* JSON-LD Organization */}

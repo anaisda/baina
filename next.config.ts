@@ -12,9 +12,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'images.pexels.com' },
     ],
   },
-  experimental: {
-    serverActions: { allowedOrigins: ['localhost:3000'] },
-  },
+  experimental: {},
   turbopack: {
     resolveAlias: {
       // next-intl plugin writes to experimental.turbo (old key); Next.js 16
