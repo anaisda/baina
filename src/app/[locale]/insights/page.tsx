@@ -75,6 +75,8 @@ export default async function InsightsPage({
         className="relative pt-32 pb-20 px-6 overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #f8fafc 0%, #EEF4FF 60%, #e8edf8 100%)' }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80&fit=crop" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-[0.13] pointer-events-none" />
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
