@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  locale    String   @default("en")
+  status    String   @default("unread") // unread | read | handled
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  topic       String
+  message     String?
+  preferredDate String
+  timeSlot    String
+  locale      String   @default("en")
+  status      String   @default("pending") // pending | confirmed | done | cancelled
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
+
+model Stat {
+  id        String   @id @default(cuid())
+  value     String
+  labelEn   String
+  labelFr   String
+  labelAr   String
+  order     Int      @default(0)
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  category    String
+  titleEn     String
+  titleFr     String
+  titleAr     String
+  descEn      String
+  descFr      String
+  descAr      String
+  longDescEn  String   @default("")
+  longDescFr  String   @default("")
+  longDescAr  String   @default("")
+  icon        String   @default("Zap")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+}
+
+model CaseStudy {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleEn     String
+  titleFr     String
+  titleAr     String
+  descEn      String
+  descFr      String
+  descAr      String
+  industry    String
+  tags        String   @default("[]")
+  image       String?
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  authorName  String
+  authorTitle String
+  authorCompany String
+  contentEn   String
+  contentFr   String
+  contentAr   String
+  rating      Int      @default(5)
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+}
+
+model Dataset {
+  id          String   @id @default(cuid())
+  nameEn      String
+  nameFr      String
+  nameAr      String
+  descEn      String
+  descFr      String
+  descAr      String
+  language    String
+  dialect     String?
+  size        String
+  license     String
+  tags        String   @default("[]")
+  price       String?
+  status      String   @default("available") // available | request_only | coming_soon
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model DatasetRequest {
+  id          String   @id @default(cuid())
+  datasetId   String?
+  datasetName String?
+  name        String
+  email       String
+  organization String?
+  purpose     String
+  locale      String   @default("en")
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+}
+
+model ClarityLead {
+  id          String   @id @default(cuid())
+  problem     String
+  matchedService String?
+  name        String?
+  email       String?
+  locale      String   @default("en")
+  status      String   @default("new")
+  createdAt   DateTime @default(now())
+}
+
+model MapPin {
+  id        String   @id @default(cuid())
+  country   String
+  city      String?
+  lat       Float
+  lng       Float
+  label     String?
+  active    Boolean  @default(true)
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  valueEn   String
+  valueFr   String
+  valueAr   String
+  updatedAt DateTime @updatedAt
+}
+
+model TimeSlot {
+  id        String   @id @default(cuid())
+  date      String
+  time      String
+  available Boolean  @default(true)
+  bookingId String?
+}
+
+model Insight {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleEn     String
+  titleFr     String
+  titleAr     String
+  excerptEn   String
+  excerptFr   String
+  excerptAr   String
+  contentEn   String  @default("")
+  contentFr   String  @default("")
+  contentAr   String  @default("")
+  category    String
+  image       String?
+  published   Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
