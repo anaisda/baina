@@ -39,7 +39,7 @@ export async function generateMetadata({
     meta: { siteName: string; siteDesc: string; og: { title: string; desc: string } }
   }
   const { meta } = messages
-  const url = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://baina.dz'
+  const url = process.env.NEXT_PUBLIC_SITE_URL || 'https://baina-three.vercel.app'
 
   return {
     title: { default: meta.og.title, template: `%s — ${meta.siteName}` },
